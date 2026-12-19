@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С 20-летием! ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #fff1f5;
+      --bg2: #fce7f3;
+      --bg3: #f3e8ff;
+      --accent: #ec4899;
+      --accent-soft: #f472b6;
+      --text: #3b1d2e;
+      --muted: #7a4b63;
+      --glass: rgba(255, 255, 255, 0.65);
+      --border: rgba(255, 255, 255, 0.9);
+      --shadow: 0 20px 50px rgba(236, 72, 153, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      background-size: 300% 300%;
+      animation: gradientMove 12s ease infinite;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Sparkles canvas */
+    #sparkles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top controls */
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      display: flex;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 60px 20px 100px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 40px 20px 60px;
+      animation: fadeUp 1s ease both;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 4.8rem);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      background: linear-gradient(90deg, #be185d, #ec4899, #9333ea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .cta-btn {
+      border: none;
+      background: linear-gradient(135deg, #ec4899, #a855f7);
+      color: #fff;
+      padding: 15px 34px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(236, 72, 153, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 34px rgba(236, 72, 153, 0.45);
+    }
+
+    /* Main portrait card */
+    .hero-photo-wrap {
+      margin: 40px auto 0;
+      width: 260px;
+      height: 320px;
+      border-radius: 30px;
+      padding: 10px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      transform: rotate(-2deg);
+      transition: transform 0.4s ease;
+    }
+
+    .hero-photo-wrap:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 22px;
+      display: block;
+    }
+
+    /* Glass cards grid */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      text-align: center;
+      margin: 60px 0 32px;
+      color: #831843;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease, box-shadow 0.3s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      box-shadow: 0 26px 60px rgba(236, 72, 153, 0.22);
+    }
+
+    .card img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .card.contain img {
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: #9d174d;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* Wishes block */
+    .wish-box {
+      margin-top: 64px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .wish-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #831843;
+      margin-bottom: 16px;
+    }
+
+    .wish-box p {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .sticker-wrap {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto;
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    .sticker-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,0.12));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sparkles-canvas"></canvas>
+
+  <div class="top-bar">
+    <button class="pill-btn" id="toggle-sparkles">✨ Искорки: Вкл</button>
+    <button class="pill-btn" id="confetti-btn">🎉 Салют!</button>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="badge">Happy 20th Birthday</div>
+      <h1>С 20-летием!</h1>
+      <p>
+        Сегодня особенный день — тебе исполняется 20! Пусть этот новый десяток станет
+        временем смелых мечт, ярких путешествий, тёплых встреч и бесконечных поводов для улыбки.
+      </p>
+      <button class="cta-btn" id="hero-celebrate">Запустить праздник ✨</button>
+
+      <div class="hero-photo-wrap">
+        <img src="images/main_portrait.png" alt="Портрет именинницы">
+      </div>
+    </section>
+
+    <h2 class="section-title">Наши лучшие моменты</h2>
+
+    <section class="grid">
+      <article class="card">
+        <img src="images/cake_day.png" alt="Праздничный торт">
+        <h3>Загадывай желания</h3>
+        <p>Пусть каждая задутая свеча исполняет самую заветную мечту, а жизнь будет такой же сладкой и яркой, как этот торт.</p>
+      </article>
+
+      <article class="card">
+        <img src="images/bridge_trio.png" alt="Совместное фото">
+        <h3>Вместе — всегда веселее</h3>
+        <p>Спасибо за крутые вечера, поддержку, смех до слёз и за то, что рядом с тобой любой день становится праздником.</p>
+      </article>
+
+      <article class="card">
+        <img src="images/peace_selfie.png" alt="Селфи">
+        <h3>Всегда на одной волне</h3>
+        <p>Желаю, чтобы рядом всегда были те, с кем легко, тепло и можно быть настоящей — без фильтров и масок.</p>
+      </article>
+
+      <article class="card">
+        <img src="images/cute_scrunch.png" alt="Милая улыбка">
+        <h3>Улыбайся чаще</h3>
+        <p>Твоя улыбка заряжает всех вокруг! Пусть повода для грусти не будет вообще, а радость приходит каждый день.</p>
+      </article>
+
+      <article class="card">
+        <img src="images/funny_angle.png" alt="Весёлый момент">
+        <h3>Никакой скуки!</h3>
+        <p>Пусть в 20 лет будет ещё больше спонтанных идей, смешных кадров в галерее и историй, которые мы будем вспоминать годами.</p>
+      </article>
+    </section>
+
+    <section class="wish-box">
+      <h2>20 лет — это только начало</h2>
+      <p>
+        Сияй, пробуй новое, не бойся ошибаться и всегда верь в себя. У тебя впереди
+        столько крутых открытий и побед! Пусть здоровье будет крепким, настроение —
+        на высоте, а сердце — всегда полно любви и спокойствия.
+      </p>
+      <div class="sticker-wrap">
+        <img src="images/heart_sticker.png" alt="Сердечко">
+      </div>
+    </section>
+
+    <footer>
+      Сделано с теплом и любовью к твоему 20-летию 💖
+    </footer>
+  </main>
+
+  <script>
+    // Reveal cards on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.card').forEach(card => observer.observe(card));
+
+    // Sparkles & Confetti canvas
+    const canvas = document.getElementById('sparkles-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+    let sparklesOn = true;
+    const sparkles = [];
+    const confetti = [];
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 45; i++) {
+      sparkles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 2.5 + 1,
+        vy: Math.random() * 0.4 + 0.15,
+        alpha: Math.random()
+      });
+    }
+
+    function launchConfetti(count = 90) {
+      const colors = ['#ec4899', '#f472b6', '#a855f7', '#fbbf24', '#fb7185', '#34d399'];
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: W / 2 + (Math.random() - 0.5) * 180,
+          y: H * 0.35,
+          vx: (Math.random() - 0.5) * 12,
+          vy: (Math.random() - 0.9) * 12 - 3,
+          size: Math.random() * 8 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          life: 120 + Math.random() * 60
+        });
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      if (sparklesOn) {
+        sparkles.forEach(s => {
+          s.y -= s.vy;
+          if (s.y < -10) {
+            s.y = H + 10;
+            s.x = Math.random() * W;
+          }
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(236, 72, 153, ${0.25 + 0.35 * Math.sin(Date.now() * 0.003 + s.alpha * 10)})`;
+          ctx.fill();
+        });
+      }
+
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.22;
+        c.rot += c.vrot;
+        c.life--;
+
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.fillStyle = c.color;
+        ctx.globalAlpha = Math.max(0, c.life / 120);
+        ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+        ctx.restore();
+
+        if (c.life <= 0) confetti.splice(i, 1);
+      }
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    document.getElementById('toggle-sparkles').addEventListener('click', (e) => {
+      sparklesOn = !sparklesOn;
+      e.target.textContent = sparklesOn ? '✨ Искорки: Вкл' : '✨ Искорки: Выкл';
+    });
+
+    document.getElementById('confetti-btn').addEventListener('click', () => launchConfetti(100));
+    document.getElementById('hero-celebrate').addEventListener('click', () => launchConfetti(120));
+
+    // Initial welcome burst
+    setTimeout(() => launchConfetti(70), 600);
+  </script>
+</body>
+</html>
